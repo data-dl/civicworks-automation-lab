@@ -3,7 +3,7 @@
 <meta name="description" content="Eight tested data pipelines on invented data: validation, approvals, rollback, orchestration.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/flow.css"></head><body>
-<header class="top"><div class="in"><a class="brand" href="index.html"><i>CW</i>CivicWorks Automation Lab</a><nav><a href="index.html" class="on">Overview</a><a href="index.html#pipelines" class="">Pipelines</a><a href="learn.html" class="">Concepts</a><a href="run.html" class="">Run it</a><a href="hiring.html" class="">For hiring managers</a><a href="https://github.com/data-dl/civicworks-automation-lab" class="">GitHub</a></nav></div></header>
+<header class="top"><div class="in"><a class="brand" href="index.html"><i>CW</i>CivicWorks Automation Lab</a><nav><a href="index.html" class="on">Overview</a><a href="toy.html" class="">Start here</a><a href="index.html#pipelines" class="">Pipelines</a><a href="learn.html" class="">Concepts</a><a href="run.html" class="">Run it</a><a href="hiring.html" class="">For hiring managers</a><a href="https://github.com/data-dl/civicworks-automation-lab" class="">GitHub</a></nav></div></header>
 <main>
 <section class="hero" id="overview"><div style="display:grid;gap:18px"><span class="eyebrow">Data portfolio &middot; invented data, real code</span>
   <h1>Data pipelines that catch bad data before anyone sees it.</h1>
@@ -16,7 +16,8 @@
   <div class="stat"><b>108</b><span>automated tests, run on Linux and Windows on every change</span></div>
   <div class="stat"><b>8</b><span>safeguards you can switch off to see why they exist</span></div>
   <div class="stat"><b>3</b><span>real bugs found by experimenting, each fixed with a test</span></div></section>
-<section><span class="eyebrow">Three ways in</span><div class="start">
+<section><span class="eyebrow">Ways in</span><div class="start">
+  <a href="toy.html"><i>New here? 3 minutes</i><b>Play the toy model</b><span>A school-trip list with six boxes you can switch off - every idea on this site, with no background needed.</span></a>
   <a href="p/masterrecord.html#flow"><i>5 minutes</i><b>Click through a pipeline</b><span>Each step in plain words, with its real code and the database rule behind it.</span></a>
   <a href="p/openbadge.html#switch"><i>2 minutes</i><b>Remove a safeguard</b><span>Switch one protection off and see exactly what goes wrong without it.</span></a>
   <a href="hiring.html"><i>For hiring managers</i><b>What it shows, role by role</b><span>Data analyst, analytics engineer, data engineer - and where each skill is shown.</span></a>
@@ -24,20 +25,28 @@
 <section id="pipelines"><span class="eyebrow">The eight pipelines</span><h2>Each one turns a real kind of data work into something you can run</h2>
   <div class="grid"><a class="card" href="p/atlas.html#flow"><img src="videos/atlas-poster.jpg" alt="" loading="lazy">
       <div class="b"><span class="n">01</span><h3>Atlas License Directory</h3><p>A monthly printed directory that is checked, frozen, printed, verified and published - and can be rolled back.</p>
+      <p class="prevents"><b>Prevents:</b> Printing a directory that lists someone whose licence has lapsed or who asked not to be listed.</p>
       <span class="go">Explore the flow &rarr;</span></div></a><a class="card" href="p/openbadge.html#flow"><img src="videos/openbadge-poster.jpg" alt="" loading="lazy">
       <div class="b"><span class="n">02</span><h3>OpenBadge Registry Publisher</h3><p>A public data file that only goes live after it has been fetched back and proven identical.</p>
+      <p class="prevents"><b>Prevents:</b> Other systems downloading a broken or half-uploaded file.</p>
       <span class="go">Explore the flow &rarr;</span></div></a><a class="card" href="p/regional.html#flow"><img src="videos/regional-poster.jpg" alt="" loading="lazy">
       <div class="b"><span class="n">03</span><h3>Regional Programs Analytics</h3><p>Quarterly Excel reports that refuse approval while the data is incomplete, and freeze once approved.</p>
+      <p class="prevents"><b>Prevents:</b> Leadership deciding from a quarter that is missing a venue or does not add up.</p>
       <span class="go">Explore the flow &rarr;</span></div></a><a class="card" href="p/ledgerguard.html#flow"><img src="videos/ledgerguard-poster.jpg" alt="" loading="lazy">
       <div class="b"><span class="n">04</span><h3>LedgerGuard Data Quality</h3><p>Daily export checks that never mistake an empty file for success, with archives you can safely restore.</p>
+      <p class="prevents"><b>Prevents:</b> A job that says &quot;success&quot; but delivered an empty file.</p>
       <span class="go">Explore the flow &rarr;</span></div></a><a class="card" href="p/safesite.html#flow"><img src="videos/safesite-poster.jpg" alt="" loading="lazy">
       <div class="b"><span class="n">05</span><h3>SafeSite Compliance Cycle</h3><p>A quarterly safety-return cycle - reminders, checks, escalations and two Word reports - with nothing sent and no final overwritten.</p>
+      <p class="prevents"><b>Prevents:</b> A safety report built from returns that were never checked - or that are still missing.</p>
       <span class="go">Explore the flow &rarr;</span></div></a><a class="card" href="p/masterrecord.html#flow"><img src="videos/masterrecord-poster.jpg" alt="" loading="lazy">
       <div class="b"><span class="n">06</span><h3>MasterRecord Steward</h3><p>Master records from three disagreeing sources - justified changes approved, the rest held for a person, nothing else touched.</p>
+      <p class="prevents"><b>Prevents:</b> The computer quietly picking a winner when two trusted sources disagree.</p>
       <span class="go">Explore the flow &rarr;</span></div></a><a class="card" href="p/reconcilehub.html#flow"><img src="videos/reconcilehub-poster.jpg" alt="" loading="lazy">
       <div class="b"><span class="n">07</span><h3>ReconcileHub</h3><p>Monthly access-roster reconciliation that suggests near-matches and never merges two people on a guess.</p>
+      <p class="prevents"><b>Prevents:</b> Merging two different people - or approving a list with open questions.</p>
       <span class="go">Explore the flow &rarr;</span></div></a><a class="card" href="p/opspilot.html#flow"><img src="videos/opspilot-poster.jpg" alt="" loading="lazy">
       <div class="b"><span class="n">08</span><h3>OpsPilot Control Center</h3><p>One control room over the other pipelines - planned, checkpointed, approved by people, and unable to exceed its contracts.</p>
+      <p class="prevents"><b>Prevents:</b> An automated job releasing something without a person deciding it should.</p>
       <span class="go">Explore the flow &rarr;</span></div></a></div></section>
 <section><span class="eyebrow">How they fit together</span><h2>Seven pipelines and one operator</h2>
   <p class="lede">Each pipeline stands alone with its own data, rules and tests. OpsPilot runs them as one operation: it can prepare

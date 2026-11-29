@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 REPO = "https://github.com/data-dl/civicworks-automation-lab"
 HIRING = yaml.safe_load((ROOT / "learn" / "hiring.yaml").read_text(encoding="utf-8"))
+TOY = yaml.safe_load((ROOT / "learn" / "toy.yaml").read_text(encoding="utf-8"))
 
 
 def esc(s) -> str:
@@ -90,7 +91,8 @@ def pipeline_page(p: dict, flow: dict, parts: dict) -> str:
 <section class="phead"><span class="eyebrow">Pipeline {p['order']} of 8</span><h1>{esc(p['title'])}</h1>
   <p class="lede">{esc(p['tagline'])}</p>
   <div class="panel story"><span class="eyebrow">The problem it solves</span><p>{esc(p['story'])}</p>
-  <div class="chips">{''.join(f'<span class="chip">{esc(s)}</span>' for s in p['skills'])}</div></div></section>
+  <div class="chips">{''.join(f'<span class="chip">{esc(s)}</span>' for s in p['skills'])}</div></div>
+  {toy_card(p['key'])}</section>
 {flow_section(p['key'], flow)}
 <section id="watch"><span class="eyebrow">Watch it run</span><h2>See it work</h2>{watch}</section>
 <section id="try"><span class="eyebrow">Try it - nothing to install</span><h2>Experiment with it</h2>
@@ -99,10 +101,45 @@ def pipeline_page(p: dict, flow: dict, parts: dict) -> str:
   <p class="m"><a href="{REPO}/tree/main/{p['dir']}">The code and README on GitHub</a></p></section>"""
 
 
+def toy_card(key: str) -> str:
+    """This pipeline in the words of the toy model, so a newcomer can place it at a glance."""
+    m = TOY["pipelines"][key]
+    rows = [("The forms (input)", m["forms"]), ("The rules", m["rules"]), ("The person", m["person"]),
+            ("The list (output)", m["output"])]
+    return f"""<div class="panel toycard"><span class="eyebrow">In toy-model terms</span>
+      <p class="prevents"><b>The mistake it prevents:</b> {esc(m['prevents'])}</p>
+      <table>{''.join(f'<tr><th>{esc(a)}</th><td>{esc(b)}</td></tr>' for a, b in rows)}</table>
+      <p class="m">New to this? The <a href="../toy.html">3-minute toy model</a> explains every word used here, with a pipeline you can
+      play and break.</p></div>"""
+
+
+def words_html() -> str:
+    return "<dl class='words'>" + "".join(
+        f"<div><dt>{esc(w['word'])}</dt><dd>{esc(w['means'])}<span>In the toy model: {esc(w['toy'])}</span></dd></div>"
+        for w in TOY["words"]) + "</dl>"
+
+
+def toy_page() -> str:
+    return f"""
+<section><span class="eyebrow">Start here - 3 minutes, no background needed</span><h1>The toy model</h1>
+<p class="lede">Every pipeline on this site is the same idea as this school trip: forms come in, they are checked against rules, a person
+decides what the rules cannot, someone signs off, and the list goes out whole - with the old one kept. Press <b>Play</b>, then switch a
+box off and play again to see what that box protects against.</p></section>
+<section class="panel"><div id="toy"></div></section>
+<section><span class="eyebrow">The words</span><h2>Ten words, one meaning each</h2>
+<p class="lede">These words mean exactly this everywhere on the site.</p>{words_html()}</section>
+<section><span class="eyebrow">Now the real ones</span><h2>Each pipeline, in toy-model terms</h2><div class="grid">{''.join(
+        f"<a class='card' href='p/{k}.html#flow'><div class='b'><h3>{esc(k.capitalize() if k != 'opspilot' else 'OpsPilot')}</h3>"
+        f"<p><b>Forms:</b> {esc(m['forms'])}</p><p><b>Prevents:</b> {esc(m['prevents'])}</p><span class='go'>Open its flow &rarr;</span></div></a>"
+        for k, m in TOY['pipelines'].items())}</div></section>
+<script src="assets/toy.js"></script><script>renderToy(document.getElementById('toy'))</script>"""
+
+
 def index_page(d: dict, tests: int) -> str:
     ps = d["pipelines"]
     cards = "".join(f"""<a class="card" href="p/{p['key']}.html#flow"><img src="videos/{p['key']}-poster.jpg" alt="" loading="lazy">
       <div class="b"><span class="n">{p['order']:02d}</span><h3>{esc(p['title'])}</h3><p>{esc(p['tagline'])}</p>
+      <p class="prevents"><b>Prevents:</b> {esc(TOY['pipelines'][p['key']]['prevents'])}</p>
       <span class="go">Explore the flow &rarr;</span></div></a>""" for p in ps)
     ops = next(p for p in ps if p["key"] == "opspilot")
     others = [p for p in ps if p["key"] != "opspilot"]
@@ -122,7 +159,8 @@ def index_page(d: dict, tests: int) -> str:
   <div class="stat"><b>{tests}</b><span>automated tests, run on Linux and Windows on every change</span></div>
   <div class="stat"><b>8</b><span>safeguards you can switch off to see why they exist</span></div>
   <div class="stat"><b>3</b><span>real bugs found by experimenting, each fixed with a test</span></div></section>
-<section><span class="eyebrow">Three ways in</span><div class="start">
+<section><span class="eyebrow">Ways in</span><div class="start">
+  <a href="toy.html"><i>New here? 3 minutes</i><b>Play the toy model</b><span>A school-trip list with six boxes you can switch off - every idea on this site, with no background needed.</span></a>
   <a href="p/masterrecord.html#flow"><i>5 minutes</i><b>Click through a pipeline</b><span>Each step in plain words, with its real code and the database rule behind it.</span></a>
   <a href="p/openbadge.html#switch"><i>2 minutes</i><b>Remove a safeguard</b><span>Switch one protection off and see exactly what goes wrong without it.</span></a>
   <a href="hiring.html"><i>For hiring managers</i><b>What it shows, role by role</b><span>Data analyst, analytics engineer, data engineer - and where each skill is shown.</span></a>
@@ -161,6 +199,22 @@ a quarter was never approved. Each is fixed, with a test that keeps it fixed.</p
 
 
 CSS = """
+.toycard{gap:8px}.toycard table{border-collapse:collapse;width:100%}.toycard th{width:170px;background:none;color:var(--muted);font-weight:600;
+padding:6px 10px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}.toycard td{padding:6px 0;border-bottom:1px solid var(--line)}
+.prevents{background:#f5ecd8;border-radius:8px;padding:8px 12px;font-size:15px}.card .prevents{font-size:13.5px;color:var(--ink)}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin:0}.words div{background:var(--panel);
+border:1px solid var(--line);border-radius:10px;padding:12px 14px}.words dt{font-weight:700;color:var(--accent)}.words dd{margin:4px 0 0}
+.words dd span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.toy-boxes{display:flex;gap:6px;align-items:stretch;overflow-x:auto;padding-bottom:6px}.toy-box{flex:1 1 0;min-width:120px;border:1px solid var(--line);
+border-radius:12px;padding:10px 12px;display:grid;gap:4px;align-content:start;background:var(--panel)}.toy-box b{font-size:14.5px;line-height:1.25}
+.toy-box.now{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.toy-box.done{background:var(--soft)}
+.toy-box.off{border-style:dashed;opacity:.65}.toy-word{font-size:12px;color:var(--accent);font-weight:600}.toy-switch{font-size:13px;color:var(--muted)}
+.toy-ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.toy-explain{background:var(--accent-soft);border-radius:10px;
+padding:12px 14px;display:grid;gap:6px;margin-bottom:12px}.toy-table tr.ok td{background:#eef3f8}.toy-table tr.bad td{background:#f6e4e0}
+.toy-table tr.hold td{background:#f5ecd8}.toy-table tr.warn td{background:#fbf3e3}
+.toy-result{margin-top:12px;border-radius:10px;padding:12px 16px}.toy-result.good{background:#e6eef7}.toy-result.bad{background:#f6e4e0}
+.toy-result ul{margin:6px 0}
+@media(max-width:760px){.toy-boxes{display:grid;grid-template-columns:1fr 1fr}.toy-boxes .fl-arrow{display:none}}
 .phead{display:grid;gap:14px}.phead h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.02em}.story p{max-width:80ch}
 .layer{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .layer>summary{cursor:pointer;list-style:none;padding:14px 18px;display:grid;gap:2px;position:relative;padding-right:44px}

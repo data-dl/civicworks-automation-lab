@@ -11,7 +11,7 @@ problems and shows how to stop exactly that.
 
 ### See it - nothing to install
 
-**[The website](https://data-dl.github.io/civicworks-automation-lab/)** has three ways in:
+**[The website](https://data-dl.github.io/civicworks-automation-lab/)** - new to data pipelines? Start with the [3-minute toy model](https://data-dl.github.io/civicworks-automation-lab/toy.html): a school-trip permission list with six boxes you can switch off, and the ten words used everywhere. Then:
 
 - **Click through a pipeline's flow.** Every step in plain words, with its real code and the database rule it
   relies on explained part by part. ([MasterRecord](https://data-dl.github.io/civicworks-automation-lab/p/masterrecord.html#flow))

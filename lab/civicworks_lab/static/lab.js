@@ -72,7 +72,8 @@ function home() {
     Switch a safeguard off to see what it protects against. Hover any underlined word for a plain meaning.</p>
   </section>
   <div class="start">
-    <a href="#/p/masterrecord/flow"><b>Start here: click through a flow</b><span>MasterRecord - three sources disagree, a person decides, one cell is written.</span></a>
+    <a href="https://data-dl.github.io/civicworks-automation-lab/toy.html" target="_blank" rel="noopener"><b>New here? The 3-minute toy model</b><span>A school-trip list with six boxes you can switch off, and the ten words used everywhere. Opens the website.</span></a>
+    <a href="#/p/masterrecord/flow"><b>Then: click through a real flow</b><span>MasterRecord - three sources disagree, a person decides, one cell is written.</span></a>
     <a href="#/p/openbadge/flow"><b>Switch off a safeguard</b><span>Remove the check after upload and watch a broken file go live - for real.</span></a>
     <a href="#/prep"><b>My prep</b><span>Your pitch, questions by role, and where each pipeline fits your own work. ${PRIVATE}</span></a>
   </div>

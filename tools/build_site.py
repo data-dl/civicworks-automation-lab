@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from civicworks_lab import flows as flow_data  # noqa: E402
 from site_extras import EXTRA_CSS, count_tests, experiments_section, sql_section  # noqa: E402
 from site_pages import CSS as PAGE_CSS  # noqa: E402
-from site_pages import hiring_page, index_page, pipeline_page  # noqa: E402
+from site_pages import hiring_page, index_page, pipeline_page, toy_page  # noqa: E402
 from video_scripts import SCRIPTS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -164,7 +164,7 @@ footer{border-top:1px solid var(--line);background:var(--panel)}footer .in{max-w
 
 def page(title: str, body: str, depth: int = 0, nav: str = "") -> str:
     up = "../" * depth
-    links = [("index.html", "Overview", "home"), ("index.html#pipelines", "Pipelines", "pipelines"),
+    links = [("index.html", "Overview", "home"), ("toy.html", "Start here", "toy"), ("index.html#pipelines", "Pipelines", "pipelines"),
              ("learn.html", "Concepts", "learn"), ("run.html", "Run it", "run"), ("hiring.html", "For hiring managers", "hiring"),
              (REPO, "GitHub", "gh")]
     navs = "".join(f'<a href="{h if h.startswith("http") else up + h}" class="{"on" if k == nav else ""}">{t}</a>'
@@ -393,6 +393,8 @@ def main() -> None:
     for name in ("flow.js", "flow.css"):
         (DOCS / "assets" / name).write_text((static / name).read_text(encoding="utf-8"), encoding="utf-8")
     (DOCS / "index.html").write_text(page("CivicWorks Automation Lab", index_page(d, tests), nav="home"), encoding="utf-8")
+    (DOCS / "assets" / "toy.js").write_text((ROOT / "tools" / "toy.js").read_text(encoding="utf-8"), encoding="utf-8")
+    (DOCS / "toy.html").write_text(page("The toy model - CivicWorks", toy_page(), nav="toy"), encoding="utf-8")
     (DOCS / "hiring.html").write_text(page("For hiring managers - CivicWorks", hiring_page(tests), nav="hiring"), encoding="utf-8")
     (DOCS / "roles.html").write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=hiring.html">'
                                      '<title>Moved</title><a href="hiring.html">For hiring managers</a>', encoding="utf-8")

@@ -88,6 +88,22 @@ section[id]{scroll-margin-top:110px}
 .start{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.start a{background:var(--panel);border:1px solid var(--line);
 border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink);display:grid;gap:6px}.start a:hover{border-color:var(--accent)}
 .start b{font-size:16px}.start span{color:var(--muted);font-size:14px}.start i{font:600 12px var(--mono);color:var(--accent);font-style:normal}
+.toycard{gap:8px}.toycard table{border-collapse:collapse;width:100%}.toycard th{width:170px;background:none;color:var(--muted);font-weight:600;
+padding:6px 10px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}.toycard td{padding:6px 0;border-bottom:1px solid var(--line)}
+.prevents{background:#f5ecd8;border-radius:8px;padding:8px 12px;font-size:15px}.card .prevents{font-size:13.5px;color:var(--ink)}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin:0}.words div{background:var(--panel);
+border:1px solid var(--line);border-radius:10px;padding:12px 14px}.words dt{font-weight:700;color:var(--accent)}.words dd{margin:4px 0 0}
+.words dd span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.toy-boxes{display:flex;gap:6px;align-items:stretch;overflow-x:auto;padding-bottom:6px}.toy-box{flex:1 1 0;min-width:120px;border:1px solid var(--line);
+border-radius:12px;padding:10px 12px;display:grid;gap:4px;align-content:start;background:var(--panel)}.toy-box b{font-size:14.5px;line-height:1.25}
+.toy-box.now{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.toy-box.done{background:var(--soft)}
+.toy-box.off{border-style:dashed;opacity:.65}.toy-word{font-size:12px;color:var(--accent);font-weight:600}.toy-switch{font-size:13px;color:var(--muted)}
+.toy-ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.toy-explain{background:var(--accent-soft);border-radius:10px;
+padding:12px 14px;display:grid;gap:6px;margin-bottom:12px}.toy-table tr.ok td{background:#eef3f8}.toy-table tr.bad td{background:#f6e4e0}
+.toy-table tr.hold td{background:#f5ecd8}.toy-table tr.warn td{background:#fbf3e3}
+.toy-result{margin-top:12px;border-radius:10px;padding:12px 16px}.toy-result.good{background:#e6eef7}.toy-result.bad{background:#f6e4e0}
+.toy-result ul{margin:6px 0}
+@media(max-width:760px){.toy-boxes{display:grid;grid-template-columns:1fr 1fr}.toy-boxes .fl-arrow{display:none}}
 .phead{display:grid;gap:14px}.phead h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.02em}.story p{max-width:80ch}
 .layer{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .layer>summary{cursor:pointer;list-style:none;padding:14px 18px;display:grid;gap:2px;position:relative;padding-right:44px}

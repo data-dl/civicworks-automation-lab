@@ -1,0 +1,86 @@
+# The toy model: one tiny pipeline everyone already understands - a school trip permission list - that uses
+# every idea the eight real pipelines use. Learn it once; each real pipeline is the same shape with a different job.
+
+# The words. Each has one meaning, used the same way on every page.
+words:
+  - word: Pipeline
+    means: A fixed series of steps that takes data in, works on it, and puts a result out - the same way every time.
+    toy: Forms in, trip list out.
+  - word: Input and output
+    means: The input is the data a pipeline is given. The output is what it produces for someone else to use.
+    toy: Input = the permission forms. Output = the list the bus driver gets.
+  - word: Rule (or check)
+    means: A yes-or-no test every record must pass, written down in advance, with the reason it exists.
+    toy: '"The form must be signed by a parent."'
+  - word: Blocking vs advisory
+    means: A blocking rule stops the record (or the whole release) until it is fixed. An advisory rule is only reported.
+    toy: An unsigned form blocks. A messy handwriting note is only advisory.
+  - word: Hold
+    means: When a rule cannot decide, the record waits for a named person instead of the computer guessing.
+    toy: Two forms might be the same student - the teacher decides.
+  - word: Approval (sign-off)
+    means: A named person agrees the output is ready. Nothing goes out without it.
+    toy: The principal signs the final list.
+  - word: Publish
+    means: Making the output available to the people who use it - all of it at once, never half.
+    toy: The driver gets the whole list in one go, not a page at a time.
+  - word: Version and rollback
+    means: Every published output is kept with a number. Rollback means putting an earlier version back if the new one is wrong.
+    toy: Keep last week's list. If today's has a mistake, hand the driver last week's again.
+  - word: Idempotent
+    means: Running the pipeline twice on the same input gives the same result and does nothing extra.
+    toy: Processing the same pile of forms again does not put anyone on the bus twice.
+  - word: Safeguard
+    means: A step whose only job is to stop a specific kind of mistake. Removing one shows you what it protects against.
+    toy: The check, the hold, the sign-off and the "all at once" rule are all safeguards.
+
+# What each real pipeline is, in toy-model terms - and the one mistake it exists to prevent.
+pipelines:
+  atlas:
+    forms: four lists of craftspeople, studios and endorsements
+    rules: endorsement still valid, consent to be listed publicly, studio in a real district
+    person: the directory editor signs off
+    output: twelve printed PDF directories
+    prevents: Printing a directory that lists someone whose licence has lapsed or who asked not to be listed.
+  openbadge:
+    forms: a database of badges learners have earned
+    rules: real dates, known badge types, no duplicate badge ids
+    person: no person needed - but the file must prove itself after upload
+    output: one public data file other systems download
+    prevents: Other systems downloading a broken or half-uploaded file.
+  regional:
+    forms: one spreadsheet per venue, every quarter
+    rules: every venue sent its file, parts add up to the total, nothing from the wrong quarter
+    person: the program director approves the quarter
+    output: Excel reports and draft emails for leadership
+    prevents: Leadership deciding from a quarter that is missing a venue or does not add up.
+  ledgerguard:
+    forms: four daily exports from three different systems
+    rules: right columns, the same number of rows as the source, no blank ids
+    person: nobody approves - a failed export is set aside and yesterday's is kept
+    output: today's verified files and a list of problems to fix
+    prevents: A job that says "success" but delivered an empty file.
+  safesite:
+    forms: a safety spreadsheet from each of 12 facilities
+    rules: required fields, allowed severity levels, totals that match
+    person: the safety lead approves the final reports
+    output: reminders, escalations and two Word reports
+    prevents: A safety report built from returns that were never checked - or that are still missing.
+  masterrecord:
+    forms: three feeds that each describe the same 30 workshops
+    rules: which source is trusted for which field
+    person: the registrar decides when the sources disagree
+    output: one master spreadsheet, changed only in the approved cells
+    prevents: The computer quietly picking a winner when two trusted sources disagree.
+  reconcilehub:
+    forms: who has access now, who was approved, and new sign-ups
+    rules: match by id; similar names are only suggestions
+    person: a reviewer decides near-matches
+    output: the approved access list and a change report
+    prevents: Merging two different people - or approving a list with open questions.
+  opspilot:
+    forms: a goal, like "publish this month"
+    rules: only registered tools, only allowed inputs, steps in the right order
+    person: a person approves every step that publishes
+    output: the other pipelines run in order, with a log of everything
+    prevents: An automated job releasing something without a person deciding it should.
