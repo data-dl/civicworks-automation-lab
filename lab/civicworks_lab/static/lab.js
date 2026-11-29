@@ -41,7 +41,7 @@ document.addEventListener("mouseover", e => {
 
 // --- routing ---------------------------------------------------------------------------------------------
 const routes = {
-  "": home, ideas: concepts, glossary: concepts, prep, cards, quick,
+  "": path, all: home, toy, ideas: concepts, glossary: concepts, prep, cards, quick,
   p: (key, tab) => pipeline(key, tab || "flow"),
 };
 // Which parts are public (a recorded version is on the website, the code is on GitHub) and which are yours alone.
@@ -62,6 +62,43 @@ $("#drawer-close").onclick = () => { $("#drawer").hidden = true };
 $("#drawer").onclick = e => { if (e.target.id === "drawer") $("#drawer").hidden = true };
 
 // --- pages ------------------------------------------------------------------------------------------------
+// --- the learning path: five steps, one at a time, ticked off as you go --------------------------------------
+const STEPS = [
+  { id: "toy", href: "#/toy", time: "3 min", title: "See how a pipeline works",
+    text: "Play a tiny pipeline - a school-trip permission list - and switch its boxes off to see what each one is for." },
+  { id: "words", href: "#/toy", time: "3 min", title: "Learn the ten words",
+    text: "Ten words with one meaning each. Every page uses them the same way, so you only learn them once." },
+  { id: "flow", href: "#/p/masterrecord/flow", time: "5 min", title: "Walk through a real pipeline",
+    text: "Press Play on MasterRecord's flow: three sources disagree, a person decides, one cell is changed." },
+  { id: "switch", href: "#/p/openbadge/flow", time: "3 min", title: "Remove a safeguard from a real pipeline",
+    text: "Turn off OpenBadge's check after upload and watch a broken file go live - the real code, running on your computer." },
+  { id: "map", href: "#/prep", time: "10 min", title: "Connect it to your own work",
+    text: "In My prep, write next to each pipeline the part of your real job it stands for. That is what you will say in an interview." },
+];
+function path() {
+  const done = store.get("path", {});
+  const next = STEPS.find(s => !done[s.id]);
+  app.innerHTML = `<section class="hero"><div class="eyebrow">Your learning path</div>
+    <h1>Five short steps. Do one at a time.</h1>
+    <p class="lede">You do not need to read everything. Each step takes a few minutes and builds on the one before. Tick it off when you are done.</p></section>
+    <ol class="path">${STEPS.map((s, i) => `<li class="${done[s.id] ? "done" : s === next ? "next" : ""}">
+      <span class="pn">${done[s.id] ? "&#10003;" : i + 1}</span>
+      <div><a href="${s.href}"><b>${esc(s.title)}</b></a> <span class="note">${s.time}</span><p>${esc(s.text)}</p></div>
+      <label class="note"><input type="checkbox" data-step="${s.id}" ${done[s.id] ? "checked" : ""}> done</label></li>`).join("")}</ol>
+    <p class="note">${next ? `Next up: <a href="${next.href}">${esc(next.title)}</a>.` : "All five done. Explore any pipeline from the Pipelines menu, or practise in My prep."}</p>`;
+  app.querySelectorAll("[data-step]").forEach(c => c.onchange = () => { done[c.dataset.step] = c.checked; store.set("path", done); path() });
+}
+function toy() {
+  app.innerHTML = `<section class="hero"><div class="eyebrow">Steps 1 and 2 ${PUBLIC}</div><h1>How a pipeline works, in miniature</h1>
+    <p class="lede">Six permission forms arrive for a school trip. Press <b>Play</b> and watch what each box does to them. Then untick a box and
+    play again - the table shows exactly what goes wrong without it.</p></section>
+    <div class="card"><div id="toy"></div></div>
+    <h2>The ten words</h2><p class="lede">Each word means exactly this, everywhere in the Lab and on the website.</p>
+    <div class="gloss">${C.toy.words.map(w => `<div class="g"><b>${esc(w.word)}</b><span>${esc(w.means)} <i>In the toy model: ${esc(w.toy)}</i></span></div>`).join("")}</div>
+    <div class="actions"><a href="#/"><button>Back to the learning path</button></a></div>`;
+  renderToy($("#toy"));
+}
+
 function home() {
   const done = store.get("done", {});
   app.innerHTML = `
@@ -72,7 +109,7 @@ function home() {
     Switch a safeguard off to see what it protects against. Hover any underlined word for a plain meaning.</p>
   </section>
   <div class="start">
-    <a href="https://data-dl.github.io/civicworks-automation-lab/toy.html" target="_blank" rel="noopener"><b>New here? The 3-minute toy model</b><span>A school-trip list with six boxes you can switch off, and the ten words used everywhere. Opens the website.</span></a>
+    <a href="#/toy"><b>New here? The 3-minute toy model</b><span>A school-trip list with six boxes you can switch off, and the ten words used everywhere.</span></a>
     <a href="#/p/masterrecord/flow"><b>Then: click through a real flow</b><span>MasterRecord - three sources disagree, a person decides, one cell is written.</span></a>
     <a href="#/p/openbadge/flow"><b>Switch off a safeguard</b><span>Remove the check after upload and watch a broken file go live - for real.</span></a>
     <a href="#/prep"><b>My prep</b><span>Your pitch, questions by role, and where each pipeline fits your own work. ${PRIVATE}</span></a>
@@ -431,7 +468,7 @@ async function openFile(run, path) {
 // --- study pages ------------------------------------------------------------------------------------------
 function concepts() {
   const entries = Object.entries(C.glossary).sort((a, b) => a[0].localeCompare(b[0]));
-  app.innerHTML = `<section class="hero"><div class="eyebrow">Concepts ${PUBLIC}</div><h1>The ideas behind all eight pipelines</h1>
+  app.innerHTML = `<section class="hero"><div class="eyebrow">Words and ideas ${PUBLIC}</div><h1>The ideas behind all eight pipelines</h1>
     <p class="lede">Nine ideas explain why the pipelines are built the way they are. Every technical word is in the glossary below, in plain
     language with an everyday comparison.</p></section>` +
     C.ideas.map((i, n) => layer(`${n + 1}. ${i.title}`, i.plain.length > 110 ? i.plain.slice(0, 107) + "..." : i.plain,

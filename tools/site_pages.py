@@ -121,7 +121,7 @@ def words_html() -> str:
 
 def toy_page() -> str:
     return f"""
-<section><span class="eyebrow">Start here - 3 minutes, no background needed</span><h1>The toy model</h1>
+<section><span class="eyebrow">A model in miniature</span><h1>How these pipelines work, in three minutes</h1>
 <p class="lede">Every pipeline on this site is the same idea as this school trip: forms come in, they are checked against rules, a person
 decides what the rules cannot, someone signs off, and the list goes out whole - with the old one kept. Press <b>Play</b>, then switch a
 box off and play again to see what that box protects against.</p></section>
@@ -135,70 +135,62 @@ box off and play again to see what that box protects against.</p></section>
 <script src="assets/toy.js"></script><script>renderToy(document.getElementById('toy'))</script>"""
 
 
+FLAGSHIPS = ("masterrecord", "openbadge")
+
+
 def index_page(d: dict, tests: int) -> str:
-    ps = d["pipelines"]
-    cards = "".join(f"""<a class="card" href="p/{p['key']}.html#flow"><img src="videos/{p['key']}-poster.jpg" alt="" loading="lazy">
-      <div class="b"><span class="n">{p['order']:02d}</span><h3>{esc(p['title'])}</h3><p>{esc(p['tagline'])}</p>
-      <p class="prevents"><b>Prevents:</b> {esc(TOY['pipelines'][p['key']]['prevents'])}</p>
-      <span class="go">Explore the flow &rarr;</span></div></a>""" for p in ps)
-    ops = next(p for p in ps if p["key"] == "opspilot")
-    others = [p for p in ps if p["key"] != "opspilot"]
-    arch = f"""<div class="arch"><div class="ops"><b>{esc(ops['title'])}</b><span>{esc(ops['tagline'])}</span></div>
-      <div class="row">{''.join(f'<a class="p" href="p/{p["key"]}.html#flow"><b>{esc(p["title"])}</b><span>{esc(p["tagline"])}</span></a>' for p in others)}</div></div>"""
-    ideas = "".join(f'<div class="panel"><span class="eyebrow">{n:02d}</span><h3>{esc(i["title"])}</h3><p class="m">{esc(i["plain"])}</p></div>'
-                    for n, i in enumerate(d["ideas"], start=1))
+    ps = {p["key"]: p for p in d["pipelines"]}
+    flag = "".join(f"""<a class="card flagship" href="p/{k}.html#flow"><img src="videos/{k}-poster.jpg" alt="" loading="lazy">
+      <div class="b"><h3>{esc(ps[k]['title'])}</h3><p>{esc(ps[k]['tagline'])}</p>
+      <p class="prevents"><b>Prevents:</b> {esc(TOY['pipelines'][k]['prevents'])}</p>
+      <span class="go">See it work &rarr;</span></div></a>""" for k in FLAGSHIPS)
+    rest = "".join(f"""<a class="row-link" href="p/{p['key']}.html#flow"><b>{esc(p['title'])}</b>
+      <span>{esc(TOY['pipelines'][p['key']]['prevents'])}</span></a>""" for p in d["pipelines"] if p["key"] not in FLAGSHIPS)
     return f"""
 <section class="hero" id="overview"><div style="display:grid;gap:18px"><span class="eyebrow">Data portfolio &middot; invented data, real code</span>
   <h1>Data pipelines that catch bad data before anyone sees it.</h1>
   <p class="lede">{esc(HIRING['value'])}</p>
-  <div class="ctas"><a class="btn" href="p/masterrecord.html#flow">Explore a pipeline</a><a class="btn ghost" href="hiring.html">For hiring managers</a>
-  <a class="btn ghost" href="{REPO}">The code on GitHub</a></div></div>
+  <div class="ctas"><a class="btn" href="p/masterrecord.html#flow">See a pipeline work</a><a class="btn ghost" href="hiring.html">Skills and evidence</a>
+  <a class="btn ghost" href="{REPO}">Code on GitHub</a></div></div>
   <div style="display:grid;gap:8px"><video controls preload="metadata" poster="videos/overview-poster.jpg" src="videos/overview.mp4"></video>
-  <span class="m">Two-minute narrated overview, replayed from real runs.</span></div></section>
-<section class="stats"><div class="stat"><b>8</b><span>pipelines, each its own tested package</span></div>
+  <span class="m">Two-minute overview, replayed from real runs.</span></div></section>
+<section class="stats three"><div class="stat"><b>8</b><span>pipelines, each its own tested package</span></div>
   <div class="stat"><b>{tests}</b><span>automated tests, run on Linux and Windows on every change</span></div>
-  <div class="stat"><b>8</b><span>safeguards you can switch off to see why they exist</span></div>
-  <div class="stat"><b>3</b><span>real bugs found by experimenting, each fixed with a test</span></div></section>
-<section><span class="eyebrow">Ways in</span><div class="start">
-  <a href="toy.html"><i>New here? 3 minutes</i><b>Play the toy model</b><span>A school-trip list with six boxes you can switch off - every idea on this site, with no background needed.</span></a>
-  <a href="p/masterrecord.html#flow"><i>5 minutes</i><b>Click through a pipeline</b><span>Each step in plain words, with its real code and the database rule behind it.</span></a>
-  <a href="p/openbadge.html#switch"><i>2 minutes</i><b>Remove a safeguard</b><span>Switch one protection off and see exactly what goes wrong without it.</span></a>
-  <a href="hiring.html"><i>For hiring managers</i><b>What it shows, role by role</b><span>Data analyst, analytics engineer, data engineer - and where each skill is shown.</span></a>
-</div></section>
-<section id="pipelines"><span class="eyebrow">The eight pipelines</span><h2>Each one turns a real kind of data work into something you can run</h2>
-  <div class="grid">{cards}</div></section>
-<section><span class="eyebrow">How they fit together</span><h2>Seven pipelines and one operator</h2>
-  <p class="lede">Each pipeline stands alone with its own data, rules and tests. OpsPilot runs them as one operation: it can prepare
-  anything, but anything that publishes waits for a person.</p>{arch}</section>
-<section>{layer("The nine ideas behind all eight", "The principles an interviewer will probe - in plain language", f"<div class='grid'>{ideas}</div><p><a href='learn.html'>Read them in depth, with a glossary &rarr;</a></p>")}
-  {layer("How this was built", "Including the honest answer about AI", f"<p>{esc(HIRING['about_ai'])}</p>")}</section>"""
+  <div class="stat"><b>8</b><span>safeguards you can switch off to see why they exist</span></div></section>
+<section id="pipelines"><span class="eyebrow">Start with these two</span><h2>Two pipelines that show the whole idea</h2>
+  <div class="two">{flag}</div></section>
+<section><span class="eyebrow">The other six</span><div class="rows">{rest}</div>
+  <p class="m">New to data pipelines? <a href="toy.html">How they work, in three minutes</a> - a small model you can play and switch off box by box.</p></section>
+<section>{layer("How this was built", "Including the honest answer about AI", f"<p>{esc(HIRING['about_ai'])}</p>")}</section>"""
 
 
 def hiring_page(tests: int) -> str:
     roles = "".join(f"""<section class="panel role"><span class="eyebrow">{esc(r['role'])}</span><h2>{esc(r['they_want'])}</h2>
-      <div class="scroll"><table><tr><th>What they expect you to know</th><th>What it means</th><th>Where it is shown</th></tr>{''.join(
+      <div class="scroll"><table><tr><th>Skill</th><th>What it looks like here</th><th>Where to see it</th></tr>{''.join(
         f"<tr><td><b>{esc(x['skill'])}</b></td><td>{esc(x['means'])}</td><td><a href='{esc(x['where']['href'])}'>{esc(x['where']['label'])}</a></td></tr>"
         for x in r['expect'])}</table></div></section>""" for r in HIRING["roles"])
     return f"""
-<section><span class="eyebrow">For hiring managers and recruiters</span><h1>What this portfolio shows</h1>
-<p class="lede">{esc(HIRING['value'])}</p>
-<div class="stats"><div class="stat"><b>8</b><span>pipelines</span></div><div class="stat"><b>{tests}</b><span>automated tests</span></div>
-<div class="stat"><b>2</b><span>operating systems in CI, plus a from-scratch install, on every change</span></div>
-<div class="stat"><b>0</b><span>real people or records - everything is invented</span></div></div></section>
-<section class="panel"><span class="eyebrow">Five minutes</span><h2>The quickest way to judge it</h2><ol class="tour">
+<section><span class="eyebrow">Skills and evidence</span><h1>Skills, and where to see them</h1>
+<p class="lede">Each skill below links to the page or file that shows it. {tests} automated tests run on Linux and Windows on every change;
+every organisation, person and number is invented.</p></section>
+<section class="panel"><span class="eyebrow">Five minutes</span><h2>A quick route through it</h2><ol class="tour">
 <li><a href="index.html#overview">Watch the two-minute overview</a>.</li>
 <li>On <a href="p/openbadge.html#switch">OpenBadge</a>, switch off the check after upload: a cut-off file goes live and the next release crashes reading it.</li>
 <li>Click through <a href="p/masterrecord.html#flow">MasterRecord's flow</a>: each step's code, and the database rule behind it, explained.</li>
 <li>Run a query in <a href="p/regional.html#try">Regional's SQL console</a>; the database opens in your browser.</li>
 <li>Skim the <a href="{REPO}">repository</a> and its CI.</li></ol></section>
 {roles}
-<section class="panel"><span class="eyebrow">Found by experimenting</span><h2>Testing the pipelines against their own experiments found real bugs</h2>
+<section class="panel"><span class="eyebrow">Found by experimenting</span><h2>Bugs the experiments found</h2>
 <p>A badge with an unknown type vanished silently from a public release because of an inner join - it now blocks the release and names
 the badge. A person's name that drifted under the same member id passed unreported - it is now noted for review. A report step crashed when
 a quarter was never approved. Each is fixed, with a test that keeps it fixed.</p></section>"""
 
 
 CSS = """
+.stats.three{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.flagship img{aspect-ratio:16/8}.flagship h3{font-size:21px}
+.rows{display:grid;gap:8px}.row-link{display:grid;grid-template-columns:minmax(180px,260px) 1fr;gap:14px;align-items:baseline;background:var(--panel);
+border:1px solid var(--line);border-radius:10px;padding:11px 16px;text-decoration:none;color:var(--ink)}.row-link:hover{border-color:var(--accent)}
+.row-link span{color:var(--muted);font-size:14.5px}@media(max-width:700px){.row-link{grid-template-columns:1fr;gap:2px}}
 .toycard{gap:8px}.toycard table{border-collapse:collapse;width:100%}.toycard th{width:170px;background:none;color:var(--muted);font-weight:600;
 padding:6px 10px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}.toycard td{padding:6px 0;border-bottom:1px solid var(--line)}
 .prevents{background:#f5ecd8;border-radius:8px;padding:8px 12px;font-size:15px}.card .prevents{font-size:13.5px;color:var(--ink)}

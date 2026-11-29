@@ -178,3 +178,20 @@ details summary { cursor: pointer }
 .worksheet textarea { width: 100%; box-sizing: border-box; font: 15px/1.5 var(--sans); padding: 10px 12px; border: 1px solid var(--line);
   border-radius: 8px; background: var(--panel); color: var(--ink); resize: vertical }
 .worksheet textarea.saving { border-color: var(--accent) }
+
+/* learning path and toy model (toy.js shares the website's look) */
+.path { list-style: none; padding: 0; display: grid; gap: 10px; margin: 0 0 12px }
+.path li { display: grid; grid-template-columns: 40px 1fr auto; gap: 14px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px }
+.path li.next { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft) }
+.path li.done { opacity: .7 } .path li p { margin: 4px 0 0; color: var(--muted) }
+.path .pn { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font: 700 14px var(--mono) }
+.path li.done .pn { background: var(--accent); color: #fff }
+.toy-boxes { display: flex; gap: 6px; align-items: stretch; overflow-x: auto; padding-bottom: 6px }
+.toy-box { flex: 1 1 0; min-width: 120px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 4px; align-content: start; background: var(--panel) }
+.toy-box.now { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft) } .toy-box.done { background: var(--soft) } .toy-box.off { border-style: dashed; opacity: .65 }
+.toy-word { font-size: 12px; color: var(--accent); font-weight: 600 } .toy-switch { font-size: 13px; color: var(--muted) }
+.toy-ctrl { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0 }
+.toy-explain { background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; margin-bottom: 12px }
+.toy-table { width: 100%; border-collapse: collapse } .toy-table td, .toy-table th { padding: 6px 9px; border-bottom: 1px solid var(--line); text-align: left }
+.toy-table tr.ok td { background: #eef3f8 } .toy-table tr.bad td { background: #f6e4e0 } .toy-table tr.hold td { background: #f5ecd8 } .toy-table tr.warn td { background: #fbf3e3 }
+.toy-result { margin-top: 12px; border-radius: 10px; padding: 12px 16px } .toy-result.good { background: var(--accent-soft) } .toy-result.bad { background: #f6e4e0 }

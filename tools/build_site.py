@@ -164,9 +164,8 @@ footer{border-top:1px solid var(--line);background:var(--panel)}footer .in{max-w
 
 def page(title: str, body: str, depth: int = 0, nav: str = "") -> str:
     up = "../" * depth
-    links = [("index.html", "Overview", "home"), ("toy.html", "Start here", "toy"), ("index.html#pipelines", "Pipelines", "pipelines"),
-             ("learn.html", "Concepts", "learn"), ("run.html", "Run it", "run"), ("hiring.html", "For hiring managers", "hiring"),
-             (REPO, "GitHub", "gh")]
+    links = [("index.html", "Overview", "home"), ("index.html#pipelines", "Pipelines", "pipelines"),
+             ("hiring.html", "Skills", "hiring"), (REPO, "GitHub", "gh")]
     navs = "".join(f'<a href="{h if h.startswith("http") else up + h}" class="{"on" if k == nav else ""}">{t}</a>'
                    for h, t, k in links)
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -176,7 +175,8 @@ def page(title: str, body: str, depth: int = 0, nav: str = "") -> str:
 <link rel="stylesheet" href="{up}assets/site.css"><link rel="stylesheet" href="{up}assets/flow.css"></head><body>
 <header class="top"><div class="in"><a class="brand" href="{up}index.html"><i>CW</i>CivicWorks Automation Lab</a><nav>{navs}</nav></div></header>
 <main>{body}</main>
-<footer><div class="in"><span>CivicWorks Automation Lab. Every organisation, person, place and number is invented. MIT licensed.</span>
+<footer><div class="in"><span class="foot-links"><a href="{up}toy.html">How pipelines work</a> &middot;
+<a href="{up}learn.html">Concepts and glossary</a> &middot; <a href="{up}run.html">Run it yourself</a> &middot; <a href="{up}slides.html">Slides</a></span><span>CivicWorks Automation Lab. Every organisation, person, place and number is invented. MIT licensed.</span>
 <span>Everything on this site is public, and so is the code. Built with AI coding assistance to the author's design; every behaviour
 described here is covered by a test that runs on every change.</span></div></footer>
 </body></html>"""
@@ -393,9 +393,9 @@ def main() -> None:
     for name in ("flow.js", "flow.css"):
         (DOCS / "assets" / name).write_text((static / name).read_text(encoding="utf-8"), encoding="utf-8")
     (DOCS / "index.html").write_text(page("CivicWorks Automation Lab", index_page(d, tests), nav="home"), encoding="utf-8")
-    (DOCS / "assets" / "toy.js").write_text((ROOT / "tools" / "toy.js").read_text(encoding="utf-8"), encoding="utf-8")
-    (DOCS / "toy.html").write_text(page("The toy model - CivicWorks", toy_page(), nav="toy"), encoding="utf-8")
-    (DOCS / "hiring.html").write_text(page("For hiring managers - CivicWorks", hiring_page(tests), nav="hiring"), encoding="utf-8")
+    (DOCS / "assets" / "toy.js").write_text((static / "toy.js").read_text(encoding="utf-8"), encoding="utf-8")
+    (DOCS / "toy.html").write_text(page("How pipelines work - CivicWorks", toy_page(), nav="toy"), encoding="utf-8")
+    (DOCS / "hiring.html").write_text(page("Skills and evidence - CivicWorks", hiring_page(tests), nav="hiring"), encoding="utf-8")
     (DOCS / "roles.html").write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=hiring.html">'
                                      '<title>Moved</title><a href="hiring.html">For hiring managers</a>', encoding="utf-8")
     (DOCS / "learn.html").write_text(learn_page(d), encoding="utf-8")

@@ -53,6 +53,7 @@ def load_content() -> dict:
             "glossary": yaml.safe_load((LEARN / "glossary.yaml").read_text(encoding="utf-8"))["terms"],
             "ideas": yaml.safe_load((LEARN / "big_ideas.yaml").read_text(encoding="utf-8"))["ideas"],
             "hiring": yaml.safe_load((LEARN / "hiring.yaml").read_text(encoding="utf-8")),
+            "toy": yaml.safe_load((LEARN / "toy.yaml").read_text(encoding="utf-8")),
             "flows": flows.load(),
             "experiments": _experiments(),
             "prep": load_prep()}
